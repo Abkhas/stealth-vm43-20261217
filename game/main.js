@@ -7,7 +7,7 @@ import { WARDEN_KINDS, wardenStateAt } from './wardens.js';
 import { COVER_KINDS, shadeAt } from './cover.js';
 import { shadowTipFromLamp, nearestLitLamp, wardenReading, suspicionBand } from './shadow-sight.js';
 import { PRICED_MOVES, movePrice, forecastLine } from './priced-moves.js';
-import { drawOrchard, drawAlmanac, drawTitle, coverState, recoveryState, W, H } from './render-orchard.js';
+import { drawOrchard, drawAlmanac, drawTitle, coverState, recoveryState, gateState, smokeState, W, H } from './render-orchard.js';
 
 const canvas = document.getElementById('game');
 canvas.width = W; canvas.height = H;
@@ -157,6 +157,6 @@ function frame(now) {
 
 if (shot === 'cover') drawOrchard(ctx, coverState());
 else if (shot === 'recovery') drawOrchard(ctx, recoveryState());
-else if (shot === 'almanac') drawAlmanac(ctx, WARDEN_KINDS, COVER_KINDS);
-else if (shot === 'title') drawTitle(ctx);
+else if (shot === 'gate') drawOrchard(ctx, gateState());
+else if (shot === 'smoke') drawOrchard(ctx, smokeState());
 else requestAnimationFrame(frame);

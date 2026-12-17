@@ -36,7 +36,8 @@ folder and open `game/index.html` in a desktop browser; no
 network, no build. Verify with `node tools/verify.mjs`;
 re-render screenshots with `python3 tools/shots.py` (game served
 on :8943). Screens: live near-miss cover at level 187/336,
-doused-lamp recovery in tree shade, the orchard almanac with
-the 18-warden roster, title with continue. Footsteps, near-miss
+doused-lamp recovery in tree shade, the gate run with the
+$1,180 loot on her back, and Fen the sniffer following douse
+smoke — four live states, no menus. Footsteps, near-miss
 bell and douse hiss are synthesized, with on-screen labels for
 silent play.

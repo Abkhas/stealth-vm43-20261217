@@ -8,8 +8,8 @@ chrome = sorted(glob.glob(os.path.expanduser(
     "~/.cache/ms-playwright/chromium-*/chrome-linux/chrome")))[-1]
 shots = [("cover", "1-shadow-arrives-first.jpg"),
          ("recovery", "2-break-the-line.jpg"),
-         ("almanac", "3-orchard-almanac.jpg"),
-         ("title", "4-title.jpg")]
+         ("gate", "3-gate-run.jpg"),
+         ("smoke", "4-smoke-sniffer.jpg")]
 os.makedirs(os.path.join(root, "screenshots"), exist_ok=True)
 for name, out in shots:
     png = f"/tmp/vm43-{name}.png"

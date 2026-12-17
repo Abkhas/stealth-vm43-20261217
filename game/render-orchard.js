@@ -523,6 +523,20 @@ export function drawOrchard(c, v) {
   drawProp(c, 'sacks', 3.2, 10.8, 0.95);
   drawProp(c, 'woodpile', 29.6, 17.6, 0.95);
   drawProp(c, 'ladder', 7.4, 13.6, 0.95);
+  // interior stone walls with door gaps — rooms the shadow must
+  // round before the body does; tall cover, blocks cones + shadow
+  for (const [wx, wy, ww] of [[0.4, 11.9, 8.6], [11.2, 11.9, 7.4], [20.6, 11.9, 5.2],
+                              [14.8, 3.2, 0.55], [14.8, 8.6, 0.55]]) {
+    const horiz = ww > 1;
+    c.fillStyle = '#8d8578';
+    c.fillRect(gx(wx), gy(wy), horiz ? ww / 32 * SCENE.w : 16, horiz ? 16 : 2.6 / 20 * SCENE.h);
+    c.fillStyle = '#6f675a';
+    c.fillRect(gx(wx), gy(wy), horiz ? ww / 32 * SCENE.w : 16, 5);
+    c.strokeStyle = INK; c.lineWidth = 2.5;
+    c.strokeRect(gx(wx), gy(wy), horiz ? ww / 32 * SCENE.w : 16, horiz ? 16 : 2.6 / 20 * SCENE.h);
+  }
+  chip(c, 'DOOR', gx(19.6), gy(11.15), '#fff7e0', INK, 17);
+  chip(c, 'DOOR', gx(10.15), gy(11.15), '#fff7e0', INK, 17);
   // cones under characters, solid to the board edges
   for (const w of v.wardens) drawCone(c, w.x, w.y, w.dir, w.len || 430, w.half || 0.58, w.hot);
   drawLamp(c, 8.2, 11.4, v.lampLit !== false, 1.05);
@@ -590,6 +604,60 @@ export function recoveryState() {
       { s: 'YOU · 21% SEEN · IN TREE SHADE', x: 7.2, y: 11.2, fill: '#241a2e', color: '#8fe3a8', size: 24 },
     ],
     forecast: 'NEXT: moon clears the roof in 4.0s — shadows pool short · Boro gives up in 3.1s',
+  };
+}
+
+export function gateState() {
+  const v = coverState();
+  return { ...v, seed: 41, night: true, level: 251, purse: 2370, timer: 58,
+    headline: 'GATE IN 3.1s — PELL WAKES IN 2.8s, $1,180 ON YOUR BACK',
+    hero: { x: 25.4, y: 15.6 }, tip: { x: 29.8, y: 16.4 }, lampLit: true,
+    nearMiss: 'LOOT LIFTED +$1,180 · PEAK 63% · UNSEEN S STILL ALIVE',
+    wardens: [
+      { x: 18.2, y: 15.9, dir: Math.PI * 0.02, len: 430, half: 0.5, hot: true,
+        species: 'boar', coat: '#b5342c', skin: '#e8a58c', hat: 'tricorn', tool: 'net', facing: 1, bubble: '!', s: 1.3 },
+      { x: 12.4, y: 6.2, dir: Math.PI * 0.42, len: 285, half: 0.44, hot: false,
+        species: 'owl', coat: '#3d4a7a', skin: '#d9c9a8', hat: 'hood', tool: 'spyglass', facing: 1, bubble: '?', s: 1.05 },
+      { x: 7.8, y: 15.8, dir: Math.PI * 0.1, len: 305, half: 0.56, hot: false,
+        species: 'badger', coat: '#4a6b4f', skin: '#cfd4d6', hat: 'flatcap', tool: 'broom', facing: 1, s: 1.08 },
+      { x: 29.2, y: 10.2, dir: Math.PI * 0.72, len: 270, half: 0.48, hot: false,
+        species: 'crane', coat: '#7a5aa0', skin: '#f2ead8', hat: 'straw', tool: 'bell', facing: -1, bubble: 'Z', s: 1.12 },
+    ],
+    calls: [
+      { s: 'BORO CHASES YOUR SHADOW · 63%', x: 17.6, y: 9.6, fill: '#ffe3de', size: 25 },
+      { s: 'EXIT GATE · 3.1s', x: 28.6, y: 5.6, fill: '#d9f2d0', size: 24 },
+      { s: 'PELL WAKES 2.8s · BELL RINGS', x: 25.8, y: 7.6, size: 23 },
+      { s: 'SABLE TURNS IN 2.1s', x: 12.4, y: 3.9, size: 23 },
+      { s: 'YOU · 63% SEEN · 🍊 $1,180', x: 24.6, y: 12.6, fill: '#241a2e', color: '#ffca6a', size: 24 },
+    ],
+    forecast: 'NEXT: gate lamp swings east in 1.2s — shadow crosses the door first · dash −$50 or wait −$96',
+  };
+}
+
+export function smokeState() {
+  const v = coverState();
+  return { ...v, seed: 57, night: true, level: 309, purse: 980, timer: 74,
+    headline: 'DOUSED −$70 — BUT FEN SMELLS THE SMOKE, +3 A STEP',
+    headlineColor: '#7a4a1e',
+    hero: { x: 15.8, y: 14.8 }, tip: { x: 16.6, y: 15.2 }, lampLit: false,
+    nearMiss: 'SHADOW AT YOUR FEET 9s · SMOKE TRAIL BETRAYS THE DOOR',
+    wardens: [
+      { x: 10.6, y: 15.4, dir: Math.PI * 0.04, len: 380, half: 0.46, hot: true,
+        species: 'badger', coat: '#8a5a2c', skin: '#e8c9a8', hat: 'flatcap', tool: 'lantern', facing: 1, bubble: '!', s: 1.28 },
+      { x: 21.8, y: 13.4, dir: Math.PI * 0.95, len: 430, half: 0.5, hot: true,
+        species: 'boar', coat: '#b5342c', skin: '#e8a58c', hat: 'tricorn', tool: 'net', facing: -1, bubble: '?', s: 1.3 },
+      { x: 16.9, y: 6.9, dir: Math.PI * 0.34, len: 285, half: 0.44, hot: false,
+        species: 'owl', coat: '#3d4a7a', skin: '#d9c9a8', hat: 'hood', tool: 'spyglass', facing: 1, s: 1.05 },
+      { x: 4.6, y: 9.4, dir: Math.PI * 0.06, len: 305, half: 0.56, hot: false,
+        species: 'crane', coat: '#7a5aa0', skin: '#f2ead8', hat: 'straw', tool: 'bell', facing: 1, bubble: 'Z', s: 1.08 },
+    ],
+    calls: [
+      { s: 'FEN THE SNIFFER FOLLOWS SMOKE · 58%', x: 11.4, y: 9.4, fill: '#ffe3de', size: 25 },
+      { s: 'BORO GUARDS THE DOOR · NET 4.6s', x: 21.2, y: 8.2, fill: '#ffe3de', size: 24 },
+      { s: 'SABLE TURNS IN 5.4s', x: 16.9, y: 4.2, size: 23 },
+      { s: 'YOU · 58% SMELLED · NO SHADOW', x: 15.6, y: 11.4, fill: '#241a2e', color: '#ffca6a', size: 24 },
+    ],
+    forecast: 'NEXT: smoke clears in 6.0s — Fen loses the trail · relight throws your shadow 7 tiles',
   };
 }
 
